@@ -26,7 +26,7 @@ INSERT INTO users (user_name, email)
 VALUES ('Gasser Ahmed', 'shadowadel25@gmail.com'),
         ('Eyad Abdelhakim', 'eyad.abdelhakim@gmail.com'),
         ('Ali Abdelhamid', 'ali_abdelhamid99@gmail.com'),
-        ('Yassin', 'yassin@gmail.com');
+        ('Yassin Mohamed', 'yassinmohamedpersonal@gmail.com');
 
 INSERT INTO tasks (user_id, title, description, status)
 VALUES (1, 'Review database schema', 'Check PK, FK, and seed rows in PR', 'done'),
