@@ -36,114 +36,63 @@
         </nav>
 
         <div class="details-layout">
-          <!-- Left Main Column: Clean Task Form -->
+          <!-- Left Main Column: Form Wired to js/app.js -->
           <section class="card details-card" aria-labelledby="task-form-heading">
             <div class="details-header">
               <div>
                 <div class="eyebrow" style="margin-bottom: 4px;">Task Form</div>
-                <h1 id="task-form-heading" class="details-title">Create or Edit Task</h1>
+                <h1 id="task-form-heading" class="details-title">Create Task</h1>
                 <p class="field-hint" style="margin: 0;">
-                  Set a horizon, priority rank, due date, and optional subtasks.
+                  Submit directly to the Worklift API via <code>js/app.js</code>.
                 </p>
               </div>
-              <span class="badge badge-status-todo">Draft</span>
+              <div id="stats-counter" class="stats-pill" aria-live="polite">
+                Total: 0 | Completed: 0 | Pending: 0
+              </div>
             </div>
 
-            <form action="dashboard.html" method="get">
+            <form id="resource-form">
               <div class="form-grid">
-                <!-- Title -->
+                <!-- Name (resource-name) -->
                 <div class="form-field form-field--full">
-                  <label for="task-title" class="field-label">Task Title</label>
+                  <label for="resource-name" class="field-label">Task Name</label>
                   <input
-                    id="task-title"
-                    name="title"
+                    id="resource-name"
+                    name="name"
                     type="text"
                     class="input"
-                    placeholder="e.g., CS 301 Lab 4, Part-Time Shift, Club Budget..."
+                    minlength="3"
+                    maxlength="64"
+                    placeholder="e.g., CS 301 Lab 4, Part-Time Shift, Club Budget (3–64 chars)"
                     required
                   />
                 </div>
 
-                <!-- Horizon Selector -->
-                <div class="form-field form-field--full">
-                  <span class="field-label">Horizon</span>
-                  <div class="option-pills" role="radiogroup" aria-label="Horizon">
-                    <div class="option-card">
-                      <input type="radio" id="h-daily" name="horizon" value="daily" checked />
-                      <label for="h-daily">
-                        <strong>Daily</strong>
-                        <span>Execute today</span>
-                      </label>
-                    </div>
-                    <div class="option-card">
-                      <input type="radio" id="h-weekly" name="horizon" value="weekly" />
-                      <label for="h-weekly">
-                        <strong>Weekly</strong>
-                        <span>Plan this week</span>
-                      </label>
-                    </div>
-                    <div class="option-card">
-                      <input type="radio" id="h-monthly" name="horizon" value="monthly" />
-                      <label for="h-monthly">
-                        <strong>Monthly</strong>
-                        <span>Longer milestone</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Priority Selector -->
-                <div class="form-field form-field--full">
-                  <span class="field-label">Priority</span>
-                  <div class="option-pills" role="radiogroup" aria-label="Priority">
-                    <div class="option-card option-card--high">
-                      <input type="radio" id="p-high" name="priority" value="high" />
-                      <label for="p-high">
-                        <strong style="color: var(--high-ink);">High</strong>
-                        <span>Urgent / deadline-critical</span>
-                      </label>
-                    </div>
-                    <div class="option-card option-card--medium">
-                      <input type="radio" id="p-medium" name="priority" value="medium" checked />
-                      <label for="p-medium">
-                        <strong style="color: var(--med-ink);">Medium</strong>
-                        <span>Important steady work</span>
-                      </label>
-                    </div>
-                    <div class="option-card option-card--low">
-                      <input type="radio" id="p-low" name="priority" value="low" />
-                      <label for="p-low">
-                        <strong style="color: var(--low-ink);">Low</strong>
-                        <span>Flexible / routine</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Status & Category -->
+                <!-- Type / Horizon Tier (resource-type) -->
                 <div class="form-field">
-                  <label for="task-status" class="field-label">Status</label>
-                  <select id="task-status" name="status" class="select">
-                    <option value="todo" selected>To Do</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="done">Done</option>
+                  <label for="resource-type" class="field-label">Horizon / Tier Type</label>
+                  <select id="resource-type" name="type" class="select">
+                    <option value="standard" selected>Standard — Daily Execution</option>
+                    <option value="premium">Premium — Weekly Core</option>
+                    <option value="enterprise">Enterprise — Monthly Milestone</option>
                   </select>
                 </div>
 
+                <!-- Tags (resource-tags) -->
                 <div class="form-field">
-                  <label for="task-domain" class="field-label">Category</label>
-                  <select id="task-domain" name="domain" class="select">
-                    <option value="academics" selected>Academics</option>
-                    <option value="work">Part-Time Job / Internship</option>
-                    <option value="campus">Student Activities</option>
-                    <option value="volunteer">Volunteering</option>
-                    <option value="errands">Personal Errands</option>
-                  </select>
+                  <label for="resource-tags" class="field-label">Tags</label>
+                  <input
+                    id="resource-tags"
+                    name="tags"
+                    type="text"
+                    class="input"
+                    placeholder="Comma-separated: academics, lab, shift"
+                  />
                 </div>
 
-                <!-- Due Date & Time -->
+                <!-- Optional Due Date & Time -->
                 <div class="form-field">
-                  <label for="task-due-date" class="field-label">Due Date</label>
+                  <label for="task-due-date" class="field-label">Due Date (Optional)</label>
                   <input id="task-due-date" name="due_date" type="date" class="input" />
                 </div>
 
@@ -162,7 +111,7 @@
                   </div>
                 </div>
 
-                <!-- User-Entered Subtasks -->
+                <!-- Optional Subtasks -->
                 <div class="form-field form-field--full">
                   <span class="field-label">Subtasks (Optional)</span>
                   <div class="subtasks-box">
@@ -184,21 +133,12 @@
                         placeholder="Step 2 — e.g., Complete first draft or problem set"
                       />
                     </div>
-                    <div class="subtask-input-row">
-                      <input type="checkbox" id="sub-check-3" class="task-checkbox" aria-label="Mark step 3 complete" />
-                      <input
-                        type="text"
-                        name="subtask_3"
-                        class="subtask-text-input"
-                        placeholder="Step 3 — e.g., Submit before deadline"
-                      />
-                    </div>
                   </div>
                 </div>
 
                 <!-- Notes -->
                 <div class="form-field form-field--full">
-                  <label for="task-notes" class="field-label">Notes</label>
+                  <label for="task-notes" class="field-label">Notes (Optional)</label>
                   <textarea
                     id="task-notes"
                     name="description"
@@ -215,40 +155,21 @@
                   <button type="submit" class="btn btn-primary">Save Task</button>
                   <button type="reset" class="btn btn-ghost">Reset</button>
                 </div>
-                <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+                <a href="dashboard.html" class="btn btn-secondary">Back to Workspace</a>
               </div>
             </form>
           </section>
 
-          <!-- Right Sidebar: Clean Inspection & History -->
-          <aside class="sidebar-stack" aria-label="Task inspection summary and history">
+          <!-- Right Sidebar: Live API Status & Submitted Tasks -->
+          <aside class="sidebar-stack" aria-label="Submitted tasks and status">
             <section class="card side-card">
               <div class="side-card-title">
-                <span>Task Summary</span>
-                <span class="badge badge-status-todo">New</span>
+                <span>Live Tasks &amp; Status</span>
+                <a href="dashboard.html" class="task-inspect-link" style="font-size: 0.8rem;">Open Board</a>
               </div>
 
-              <dl class="meta-dl">
-                <dt>Status</dt>
-                <dd>To Do</dd>
-                <dt>Horizon</dt>
-                <dd>Daily</dd>
-                <dt>Priority</dt>
-                <dd>Medium</dd>
-                <dt>Subtasks</dt>
-                <dd class="mono">0 / 0</dd>
-              </dl>
-            </section>
-
-            <section class="card side-card">
-              <div class="side-card-title">
-                <span>Task History</span>
-                <span class="tag">0 events</span>
-              </div>
-
-              <div class="empty-timeline-note">
-                No activity yet. Status updates, priority changes, and subtask completions appear here once saved.
-              </div>
+              <div id="status-container" aria-live="polite"></div>
+              <div id="results-grid" class="results-grid results-grid--compact"></div>
             </section>
           </aside>
         </div>
@@ -265,5 +186,7 @@
         </div>
       </div>
     </footer>
+
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

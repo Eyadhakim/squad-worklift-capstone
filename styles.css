@@ -1045,6 +1045,10 @@ ol {
   align-items: center;
 }
 
+.quick-add-form--resource {
+  grid-template-columns: 2fr 1.2fr 1.4fr auto;
+}
+
 .input,
 .select,
 .textarea {
@@ -1289,6 +1293,251 @@ ol {
   font-size: 0.83rem;
   color: var(--ink-muted);
   text-align: center;
+}
+
+/* ==========================================================================
+   JS App Integration States & Dynamic Resource Cards (js/app.js)
+   ========================================================================== */
+.workspace-toolbar {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.toolbar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-xs);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.results-grid--compact {
+  grid-template-columns: 1fr;
+  margin-bottom: 0;
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.state-box h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.state-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+}
+
+.state-box.empty-state {
+  border: 1.5px dashed var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.state-box.loading-state {
+  color: var(--ink-secondary);
+}
+
+.state-box.error-banner {
+  border-color: var(--high-border);
+  background: var(--high-bg);
+  color: var(--high-ink);
+}
+
+.state-box.error-banner p {
+  color: var(--high-ink);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border-light);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: worklift-spin 0.75s linear infinite;
+}
+
+@keyframes worklift-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-retry {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--high-border);
+  background: var(--bg-surface);
+  color: var(--high-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-retry:hover {
+  background: #fee2e2;
+}
+
+/* Cards rendered by js/app.js */
+.task-card.completed {
+  background: var(--bg-hover);
+  opacity: 0.8;
+}
+
+.task-card .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.task-card .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+}
+
+.task-card.completed .card-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.task-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.task-card .meta-id {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.task-card .card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-toggle,
+.btn-delete {
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-toggle {
+  color: var(--brand);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+}
+
+.btn-toggle:hover {
+  background: #dbeafe;
+}
+
+.btn-delete {
+  color: var(--high-ink);
+  border-color: var(--high-border);
+  background: var(--high-bg);
+}
+
+.btn-delete:hover {
+  background: #fee2e2;
+}
+
+/* Type & State Badges from app.js */
+.badge.type-standard {
+  color: var(--low-ink);
+  background: var(--low-bg);
+  border-color: var(--low-border);
+}
+
+.badge.type-premium {
+  color: var(--med-ink);
+  background: var(--med-bg);
+  border-color: var(--med-border);
+}
+
+.badge.type-enterprise {
+  color: var(--high-ink);
+  background: var(--high-bg);
+  border-color: var(--high-border);
+}
+
+.badge.state {
+  color: var(--progress-ink);
+  background: var(--progress-bg);
+  border-color: var(--progress-border);
+  text-transform: capitalize;
+}
+
+.task-card.completed .badge.state {
+  color: var(--done-ink);
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+
+@media (max-width: 720px) {
+  .workspace-toolbar {
+    grid-template-columns: 1fr;
+  }
 }
 
 .task-stack {
