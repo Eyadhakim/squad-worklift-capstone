@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Task Details — Worklift Student Task Manager</title>
+    <title>Task Details — Worklift</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -13,13 +13,12 @@
         <a href="index.html" class="brand">
           <span class="brand-mark" aria-hidden="true">W</span>
           <span>Worklift</span>
-          <span class="brand-tag">Task Inspector</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="index.html" class="nav-link">Overview</a>
           <a href="dashboard.html" class="nav-link">Workspace</a>
-          <a href="details.html" class="nav-link active" aria-current="page">Task Details</a>
+          <a href="details.html" class="nav-link active" aria-current="page">New Task</a>
         </nav>
 
         <div class="header-actions">
@@ -33,28 +32,21 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="dashboard.html">Workspace</a>
           <span aria-hidden="true">/</span>
-          <span>Daily Horizon</span>
-          <span aria-hidden="true">/</span>
-          <span class="mono">#WL-104</span>
+          <span>Create or Inspect Task</span>
         </nav>
 
         <div class="details-layout">
-          <!-- Left Main Column: Create / Edit Task Form -->
+          <!-- Left Main Column: Clean Task Form -->
           <section class="card details-card" aria-labelledby="task-form-heading">
             <div class="details-header">
               <div>
-                <div class="eyebrow" style="margin-bottom: 4px;">Inspect &amp; Edit Task</div>
-                <h1 id="task-form-heading" class="details-title">
-                  CS 301 Operating Systems — Virtual Memory Lab 4
-                </h1>
+                <div class="eyebrow" style="margin-bottom: 4px;">Task Form</div>
+                <h1 id="task-form-heading" class="details-title">Create or Edit Task</h1>
                 <p class="field-hint" style="margin: 0;">
-                  Update horizon, priority, due date, subtasks, or reset the form to create a new task.
+                  Set a horizon, priority rank, due date, and optional subtasks.
                 </p>
               </div>
-              <div class="header-actions">
-                <span class="badge badge-high">High Priority</span>
-                <span class="badge badge-status-progress">In Progress</span>
-              </div>
+              <span class="badge badge-status-todo">Draft</span>
             </div>
 
             <form action="dashboard.html" method="get">
@@ -67,16 +59,15 @@
                     name="title"
                     type="text"
                     class="input"
-                    value="CS 301 Operating Systems — Virtual Memory Lab 4"
-                    placeholder="e.g., Linear Algebra Problem Set 8 or Friday Cafe Shift"
+                    placeholder="e.g., CS 301 Lab 4, Part-Time Shift, Club Budget..."
                     required
                   />
                 </div>
 
                 <!-- Horizon Selector -->
                 <div class="form-field form-field--full">
-                  <span class="field-label">Planning Horizon</span>
-                  <div class="option-pills" role="radiogroup" aria-label="Planning Horizon">
+                  <span class="field-label">Horizon</span>
+                  <div class="option-pills" role="radiogroup" aria-label="Horizon">
                     <div class="option-card">
                       <input type="radio" id="h-daily" name="horizon" value="daily" checked />
                       <label for="h-daily">
@@ -95,7 +86,7 @@
                       <input type="radio" id="h-monthly" name="horizon" value="monthly" />
                       <label for="h-monthly">
                         <strong>Monthly</strong>
-                        <span>Milestone &amp; exam</span>
+                        <span>Longer milestone</span>
                       </label>
                     </div>
                   </div>
@@ -103,17 +94,17 @@
 
                 <!-- Priority Selector -->
                 <div class="form-field form-field--full">
-                  <span class="field-label">Priority Rank</span>
-                  <div class="option-pills" role="radiogroup" aria-label="Priority Rank">
+                  <span class="field-label">Priority</span>
+                  <div class="option-pills" role="radiogroup" aria-label="Priority">
                     <div class="option-card option-card--high">
-                      <input type="radio" id="p-high" name="priority" value="high" checked />
+                      <input type="radio" id="p-high" name="priority" value="high" />
                       <label for="p-high">
                         <strong style="color: var(--high-ink);">High</strong>
                         <span>Urgent / deadline-critical</span>
                       </label>
                     </div>
                     <div class="option-card option-card--medium">
-                      <input type="radio" id="p-medium" name="priority" value="medium" />
+                      <input type="radio" id="p-medium" name="priority" value="medium" checked />
                       <label for="p-medium">
                         <strong style="color: var(--med-ink);">Medium</strong>
                         <span>Important steady work</span>
@@ -123,226 +114,140 @@
                       <input type="radio" id="p-low" name="priority" value="low" />
                       <label for="p-low">
                         <strong style="color: var(--low-ink);">Low</strong>
-                        <span>Flexible / routine errand</span>
+                        <span>Flexible / routine</span>
                       </label>
                     </div>
                   </div>
                 </div>
 
-                <!-- Status & Domain -->
+                <!-- Status & Category -->
                 <div class="form-field">
-                  <label for="task-status" class="field-label">Workflow Status</label>
+                  <label for="task-status" class="field-label">Status</label>
                   <select id="task-status" name="status" class="select">
-                    <option value="todo">To Do (todo)</option>
-                    <option value="in_progress" selected>In Progress (in_progress)</option>
-                    <option value="done">Done (done)</option>
+                    <option value="todo" selected>To Do</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="done">Done</option>
                   </select>
                 </div>
 
                 <div class="form-field">
-                  <label for="task-domain" class="field-label">Responsibility Area</label>
+                  <label for="task-domain" class="field-label">Category</label>
                   <select id="task-domain" name="domain" class="select">
-                    <option value="academics" selected>Academics (Classes / Labs / Exams)</option>
+                    <option value="academics" selected>Academics</option>
                     <option value="work">Part-Time Job / Internship</option>
-                    <option value="campus">Student Activities &amp; Clubs</option>
+                    <option value="campus">Student Activities</option>
                     <option value="volunteer">Volunteering</option>
                     <option value="errands">Personal Errands</option>
                   </select>
                 </div>
 
-                <!-- Due Date & Time Estimate -->
+                <!-- Due Date & Time -->
                 <div class="form-field">
                   <label for="task-due-date" class="field-label">Due Date</label>
-                  <input
-                    id="task-due-date"
-                    name="due_date"
-                    type="date"
-                    class="input"
-                    value="2026-12-12"
-                    required
-                  />
+                  <input id="task-due-date" name="due_date" type="date" class="input" />
                 </div>
 
                 <div class="form-field">
-                  <label for="task-due-time" class="field-label">Due Time &amp; Effort</label>
+                  <label for="task-due-time" class="field-label">Due Time &amp; Estimate</label>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                    <input
-                      id="task-due-time"
-                      name="due_time"
-                      type="time"
-                      class="input"
-                      value="23:59"
-                    />
+                    <input id="task-due-time" name="due_time" type="time" class="input" />
                     <input
                       id="task-effort"
                       name="effort"
                       type="text"
                       class="input"
-                      value="90 min"
                       aria-label="Estimated effort"
                       placeholder="e.g., 45 min"
                     />
                   </div>
                 </div>
 
-                <!-- Subtasks Checklist -->
+                <!-- User-Entered Subtasks -->
                 <div class="form-field form-field--full">
-                  <span class="field-label">Subtasks Checklist (2 of 4 completed)</span>
+                  <span class="field-label">Subtasks (Optional)</span>
                   <div class="subtasks-box">
-                    <div class="subtask-item">
-                      <input type="checkbox" id="sub-1" class="task-checkbox" checked />
-                      <label for="sub-1">Review page table starter code and test harness</label>
-                    </div>
-                    <div class="subtask-item">
-                      <input type="checkbox" id="sub-2" class="task-checkbox" checked />
-                      <label for="sub-2">Implement clock page-replacement algorithm</label>
-                    </div>
-                    <div class="subtask-item">
-                      <input type="checkbox" id="sub-3" class="task-checkbox" />
-                      <label for="sub-3">Run Valgrind memory leak check on trace files</label>
-                    </div>
-                    <div class="subtask-item">
-                      <input type="checkbox" id="sub-4" class="task-checkbox" />
-                      <label for="sub-4">Export benchmark table and submit PDF to Canvas</label>
-                    </div>
-
-                    <div style="padding-top: 4px;">
-                      <label for="new-subtask" class="sr-only">Add another subtask</label>
+                    <div class="subtask-input-row">
+                      <input type="checkbox" id="sub-check-1" class="task-checkbox" aria-label="Mark step 1 complete" />
                       <input
-                        id="new-subtask"
-                        name="new_subtask"
                         type="text"
-                        class="input"
-                        placeholder="+ Add another subtask step..."
+                        name="subtask_1"
+                        class="subtask-text-input"
+                        placeholder="Step 1 — e.g., Review lecture notes or starter code"
+                      />
+                    </div>
+                    <div class="subtask-input-row">
+                      <input type="checkbox" id="sub-check-2" class="task-checkbox" aria-label="Mark step 2 complete" />
+                      <input
+                        type="text"
+                        name="subtask_2"
+                        class="subtask-text-input"
+                        placeholder="Step 2 — e.g., Complete first draft or problem set"
+                      />
+                    </div>
+                    <div class="subtask-input-row">
+                      <input type="checkbox" id="sub-check-3" class="task-checkbox" aria-label="Mark step 3 complete" />
+                      <input
+                        type="text"
+                        name="subtask_3"
+                        class="subtask-text-input"
+                        placeholder="Step 3 — e.g., Submit before deadline"
                       />
                     </div>
                   </div>
                 </div>
 
-                <!-- Notes / Description -->
+                <!-- Notes -->
                 <div class="form-field form-field--full">
-                  <label for="task-notes" class="field-label">Notes &amp; Context</label>
+                  <label for="task-notes" class="field-label">Notes</label>
                   <textarea
                     id="task-notes"
                     name="description"
-                    rows="4"
+                    rows="3"
                     class="textarea"
-                    placeholder="Add links, TA office hour notes, shift swap contacts, or submission instructions..."
-                  >Remember to use the updated trace_04.bin dataset from Friday's lecture announcement. TA office hours run 2:00 PM – 4:00 PM in Room 312 if the TLB hit ratio stays below 82%.</textarea>
-                  <span class="field-hint">
-                    Keep context inline so you never have to dig through separate docs between classes.
-                  </span>
+                    placeholder="Add links, room numbers, shift details, or submission reminders..."
+                  ></textarea>
                 </div>
               </div>
 
               <!-- Form Actions -->
               <div class="form-actions">
                 <div class="form-actions-group">
-                  <button type="submit" class="btn btn-primary">Save Task &amp; Return</button>
-                  <button type="reset" class="btn btn-ghost">Clear Form for New Task</button>
+                  <button type="submit" class="btn btn-primary">Save Task</button>
+                  <button type="reset" class="btn btn-ghost">Reset</button>
                 </div>
                 <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
               </div>
             </form>
           </section>
 
-          <!-- Right Sidebar: Status Inspection & History -->
+          <!-- Right Sidebar: Clean Inspection & History -->
           <aside class="sidebar-stack" aria-label="Task inspection summary and history">
-            <!-- Status & Progress Summary -->
             <section class="card side-card">
               <div class="side-card-title">
-                <span>Status &amp; Progress</span>
-                <span class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">#WL-104</span>
-              </div>
-
-              <div style="margin-bottom: 14px;">
-                <div class="bar-row-head" style="font-size: 0.84rem;">
-                  <span>Subtask Completion</span>
-                  <span class="mono">50% (2/4)</span>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill" style="width: 50%;"></div>
-                </div>
+                <span>Task Summary</span>
+                <span class="badge badge-status-todo">New</span>
               </div>
 
               <dl class="meta-dl">
-                <dt>Owner</dt>
-                <dd>Yassin Mohamed</dd>
-                <dt>Horizon</dt>
-                <dd>Daily (Due Tonight)</dd>
-                <dt>Priority</dt>
-                <dd style="color: var(--high-ink);">High (Urgent)</dd>
-                <dt>Domain</dt>
-                <dd>Academics</dd>
                 <dt>Status</dt>
-                <dd style="color: var(--progress-ink);">In Progress</dd>
-                <dt>Est. Remaining</dt>
-                <dd class="mono">~45 min</dd>
+                <dd>To Do</dd>
+                <dt>Horizon</dt>
+                <dd>Daily</dd>
+                <dt>Priority</dt>
+                <dd>Medium</dd>
+                <dt>Subtasks</dt>
+                <dd class="mono">0 / 0</dd>
               </dl>
             </section>
 
-            <!-- Priority Ranking Context -->
-            <section class="card side-card" style="background: var(--brand-soft); border-color: var(--brand-border);">
-              <div class="side-card-title" style="margin-bottom: 8px; color: var(--brand-hover);">
-                <span>Why This Ranks #1 Today</span>
-              </div>
-              <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0;">
-                Due in under 13 hours and counts for <strong>12%</strong> of CS 301 final lab grade.
-                Completing this before your 4:00 PM shift prevents late-night context switching.
-              </p>
-            </section>
-
-            <!-- Task Activity History -->
             <section class="card side-card">
               <div class="side-card-title">
                 <span>Task History</span>
-                <span class="tag">4 events</span>
+                <span class="tag">0 events</span>
               </div>
 
-              <ol class="timeline">
-                <li class="timeline-item">
-                  <span class="timeline-dot timeline-dot--done" aria-hidden="true"></span>
-                  <div class="timeline-text">Completed subtask: Clock replacement algorithm</div>
-                  <div class="timeline-time">Today · 10:42 AM</div>
-                </li>
-                <li class="timeline-item">
-                  <span class="timeline-dot timeline-dot--warn" aria-hidden="true"></span>
-                  <div class="timeline-text">Priority escalated Medium &rarr; High (due tonight)</div>
-                  <div class="timeline-time">Today · 08:15 AM</div>
-                </li>
-                <li class="timeline-item">
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-text">Moved from Weekly &rarr; Daily Horizon, Status: In Progress</div>
-                  <div class="timeline-time">Yesterday · 07:30 PM</div>
-                </li>
-                <li class="timeline-item">
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-text">Task created in Weekly Horizon</div>
-                  <div class="timeline-time">Dec 8 · 01:10 PM</div>
-                </li>
-              </ol>
-            </section>
-
-            <!-- Quick Task Switcher -->
-            <section class="card side-card">
-              <div class="side-card-title">
-                <span>Other Active Tasks</span>
-                <a href="dashboard.html" class="task-inspect-link" style="font-size: 0.8rem;">View all</a>
-              </div>
-
-              <div class="quick-switch-list">
-                <a href="dashboard.html" class="quick-switch-item">
-                  <span>#WL-105 Internship Demo PR</span>
-                  <span class="badge badge-high">High</span>
-                </a>
-                <a href="dashboard.html" class="quick-switch-item">
-                  <span>#WL-112 Linear Algebra PS 8</span>
-                  <span class="badge badge-high">High</span>
-                </a>
-                <a href="dashboard.html" class="quick-switch-item">
-                  <span>#WL-114 Food Bank Shift</span>
-                  <span class="badge badge-medium">Medium</span>
-                </a>
+              <div class="empty-timeline-note">
+                No activity yet. Status updates, priority changes, and subtask completions appear here once saved.
               </div>
             </section>
           </aside>
@@ -352,13 +257,11 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div>
-          <strong>Worklift</strong> · Task Inspection &amp; Form View
-        </div>
+        <div><strong>Worklift</strong> · Task Details &amp; Form</div>
         <div class="footer-links">
-          <a href="index.html">Landing Overview</a>
-          <a href="dashboard.html">Workspace Dashboard</a>
-          <a href="details.html">Task Details &amp; Form</a>
+          <a href="index.html">Overview</a>
+          <a href="dashboard.html">Workspace</a>
+          <a href="details.html">Create Task</a>
         </div>
       </div>
     </footer>
