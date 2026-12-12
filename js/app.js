@@ -11,6 +11,8 @@ let resources = [];
 let searchQuery = '';
 let selectedType = 'all'; // 'all' | 'standard' | 'premium' | 'enterprise'
 let selectedStatus = 'all'; // 'all' | 'completed' | 'pending'
+let loadFailed = false;
+let toastTimeout;
 
 // DOM Elements
 const statusContainer = document.getElementById('status-container');
@@ -23,6 +25,7 @@ const nameInput = document.getElementById('resource-name');
 const typeInput = document.getElementById('resource-type');
 const tagsInput = document.getElementById('resource-tags');
 const statsEl = document.getElementById('stats-counter');
+const toastContainer = document.getElementById('toast-container');
 
 // --- Helpers ---
 function isCompleted(item) {
@@ -35,37 +38,70 @@ function escapeHTML(str = '') {
     return div.innerHTML;
 }
 
-// --- 4 UI States ---
-function showLoading(message = 'Loading data...') {
-    resultsGrid.innerHTML = '';
-    statusContainer.innerHTML = `
-        <div class="state-box loading-state" role="status">
-            <div class="spinner"></div>
-            <p>${escapeHTML(message)}</p>
-        </div>
-    `;
+// --- UI States ---
+function showLoading(message = 'Loading tasks...') {
+    statusContainer.innerHTML = `<span class="sr-only" role="status">${escapeHTML(message)}</span>`;
+    resultsGrid.setAttribute('aria-busy', 'true');
+    resultsGrid.innerHTML = Array.from({ length: 3 }, () => `
+        <article class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-line skeleton-line--meta"></div>
+            <div class="skeleton-actions">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line skeleton-line--button"></div>
+            </div>
+        </article>
+    `).join('');
 }
 
-function showError(message) {
-    resultsGrid.innerHTML = '';
-    statusContainer.innerHTML = `
-        <div class="state-box error-banner" role="alert">
-            <h3>Request Failed</h3>
-            <p>${escapeHTML(message)}</p>
-            <button type="button" id="retry-btn" class="btn-retry">Retry</button>
-        </div>
-    `;
-    document.getElementById('retry-btn')?.addEventListener('click', loadDashboard);
+function showError(message = 'Something went wrong. Please try again.') {
+    toastContainer.replaceChildren();
+    const toast = document.createElement('div');
+    toast.className = 'error-toast';
+    toast.setAttribute('role', 'alert');
+
+    const text = document.createElement('p');
+    text.textContent = message;
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.className = 'toast-dismiss';
+    dismiss.setAttribute('aria-label', 'Dismiss notification');
+    dismiss.textContent = '×';
+    dismiss.addEventListener('click', dismissToast);
+    toast.append(text, dismiss);
+    toastContainer.append(toast);
+
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(dismissToast, 6000);
 }
 
-function showEmpty(message = 'No matching items found.') {
-    resultsGrid.innerHTML = '';
+function dismissToast() {
+    window.clearTimeout(toastTimeout);
+    toastContainer.replaceChildren();
+}
+
+function showEmpty({ title, message, actionLabel, action }) {
+    resultsGrid.removeAttribute('aria-busy');
     statusContainer.innerHTML = `
         <div class="state-box empty-state">
-            <h3>Empty State</h3>
-            <p>${escapeHTML(message)}</p>
+            <span class="empty-state-icon" aria-hidden="true">✓</span>
+            <h2 class="empty-state-title">${escapeHTML(title)}</h2>
+            <p class="empty-state-desc">${escapeHTML(message)}</p>
+            ${actionLabel ? `<button type="button" class="btn btn-secondary empty-state-action">${escapeHTML(actionLabel)}</button>` : ''}
         </div>
     `;
+    resultsGrid.replaceChildren();
+    if (action) statusContainer.querySelector('.empty-state-action')?.addEventListener('click', action);
+}
+
+function showLoadFailure() {
+    showEmpty({
+        title: 'Tasks are unavailable',
+        message: 'We couldn’t load your tasks. Check your connection and try again.',
+        actionLabel: 'Retry',
+        action: loadDashboard,
+    });
 }
 
 function clearStatus() {
@@ -103,14 +139,43 @@ function updateStats() {
 
 function renderSuccess() {
     updateStats();
+    if (loadFailed) {
+        showLoadFailure();
+        return;
+    }
+
     const filtered = getFilteredResources();
 
     if (filtered.length === 0) {
-        showEmpty('No matching tasks/resources found for the current filter.');
+        resultsGrid.removeAttribute('aria-busy');
+        if (resources.length === 0) {
+            showEmpty({
+                title: 'Your workspace is clear',
+                message: 'Add a task to start organizing your day, week, or month.',
+                actionLabel: 'Create a task',
+                action: () => nameInput?.focus(),
+            });
+        } else {
+            showEmpty({
+                title: 'No matching tasks',
+                message: 'Try another search or clear the selected filters.',
+                actionLabel: 'Clear filters',
+                action: () => {
+                    if (searchInput) searchInput.value = '';
+                    if (typeFilter) typeFilter.value = 'all';
+                    if (statusFilter) statusFilter.value = 'all';
+                    searchQuery = '';
+                    selectedType = 'all';
+                    selectedStatus = 'all';
+                    renderSuccess();
+                },
+            });
+        }
         return;
     }
 
     clearStatus();
+    resultsGrid.removeAttribute('aria-busy');
     resultsGrid.innerHTML = filtered.map((item) => {
         const done = isCompleted(item);
         const tagsHtml = Array.isArray(item.tags) && item.tags.length > 0
@@ -167,7 +232,7 @@ async function handleCreate(e) {
         createForm.reset();
         renderSuccess();
     } catch (error) {
-        showError(error.message);
+        showError(error.message || 'Unable to create the task.');
     }
 }
 
@@ -194,7 +259,7 @@ async function handleGridClick(e) {
             resources[index] = updated;
             renderSuccess();
         } catch (error) {
-            showError(error.message);
+            showError(error.message || 'Unable to update the task.');
         }
     }
 
@@ -204,7 +269,7 @@ async function handleGridClick(e) {
             resources.splice(index, 1);
             renderSuccess();
         } catch (error) {
-            showError(error.message);
+            showError(error.message || 'Unable to delete the task.');
         }
     }
 }
@@ -212,12 +277,15 @@ async function handleGridClick(e) {
 // --- Initial Load ---
 async function loadDashboard() {
     showLoading('Fetching resources from API...');
+    loadFailed = false;
     try {
         // Fetch initial resources (empty array for demonstration)
         const initialIds = [];
         resources = await fetchResources(initialIds);
         renderSuccess();
     } catch (error) {
+        loadFailed = true;
+        showLoadFailure();
         showError(error.message || 'Unable to connect to the service.');
     }
 }
