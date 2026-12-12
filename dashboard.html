@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workspace — Worklift Student Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Worklift</span>
+          <span class="brand-tag">Fall · Wk 12</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Overview</a>
+          <a href="dashboard.html" class="nav-link active" aria-current="page">Workspace</a>
+          <a href="details.html" class="nav-link">Task Details</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="details.html" class="btn btn-primary btn-sm">+ Create Task</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-main">
+      <div class="container">
+        <!-- Workspace Header -->
+        <div class="workspace-top">
+          <div>
+            <h1 class="workspace-title">Horizon Workspace</h1>
+            <p class="workspace-sub">
+              Prioritize today's execution, pace this week's classes &amp; shifts, and track monthly milestones.
+            </p>
+          </div>
+          <div class="header-actions">
+            <span class="badge badge-high">3 High Due Today</span>
+            <span class="badge badge-status-progress">14 / 19 Completed This Week</span>
+          </div>
+        </div>
+
+        <!-- Analytics Summary Cards -->
+        <section aria-label="Task analytics summary">
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-label">Urgent / High Priority Focus</div>
+              <div class="kpi-value">74%</div>
+              <div class="kpi-note kpi-note--good">+12% vs. last week</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-label">Daily Execution Queue</div>
+              <div class="kpi-value">5 Tasks</div>
+              <div class="kpi-note">2 High · 2 Medium · 1 Low</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-label">Weekly Completion Rate</div>
+              <div class="kpi-value">73.7%</div>
+              <div class="kpi-note">14 done · 5 remaining</div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-label">Campus vs. Off-Campus</div>
+              <div class="kpi-value">52 / 48</div>
+              <div class="kpi-note">Balanced academic &amp; work load</div>
+            </article>
+          </div>
+
+          <!-- Analytics Charts Strip -->
+          <div class="dash-analytics">
+            <article class="card dash-chart-card">
+              <div class="dash-chart-title">
+                <span>Priority Breakdown</span>
+                <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">15 Active</span>
+              </div>
+              <div class="donut-wrap" style="gap: 16px;">
+                <div
+                  class="donut-chart"
+                  style="width: 104px; height: 104px;"
+                  role="img"
+                  aria-label="42% High priority, 34% Medium priority, 24% Low priority"
+                >
+                  <div class="donut-center">
+                    <strong style="font-size: 0.98rem;">15</strong>
+                    <span>Tasks</span>
+                  </div>
+                </div>
+                <ul class="legend-list" style="min-width: 130px; gap: 7px;">
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--high-dot);"></span>
+                      High
+                    </span>
+                    <strong class="mono">6</strong>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--med-dot);"></span>
+                      Medium
+                    </span>
+                    <strong class="mono">5</strong>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--low-dot);"></span>
+                      Low
+                    </span>
+                    <strong class="mono">4</strong>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card dash-chart-card">
+              <div class="dash-chart-title">
+                <span>Time &amp; Effort by Domain</span>
+                <span class="mono" style="font-size: 0.76rem; color: var(--brand);">This Week</span>
+              </div>
+              <div class="bar-list" style="gap: 10px;">
+                <div>
+                  <div class="bar-row-head" style="margin-bottom: 4px; font-size: 0.8rem;">
+                    <span>Academics</span>
+                    <span class="mono">52%</span>
+                  </div>
+                  <div class="bar-track" style="height: 8px;">
+                    <div class="bar-fill" style="width: 52%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="bar-row-head" style="margin-bottom: 4px; font-size: 0.8rem;">
+                    <span>Part-Time Job &amp; Internship</span>
+                    <span class="mono">26%</span>
+                  </div>
+                  <div class="bar-track" style="height: 8px;">
+                    <div class="bar-fill bar-fill--purple" style="width: 26%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="bar-row-head" style="margin-bottom: 4px; font-size: 0.8rem;">
+                    <span>Clubs, Volunteering &amp; Errands</span>
+                    <span class="mono">22%</span>
+                  </div>
+                  <div class="bar-track" style="height: 8px;">
+                    <div class="bar-fill bar-fill--med" style="width: 22%;"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dash-chart-card">
+              <div class="dash-chart-title">
+                <span>7-Day Execution Streak</span>
+                <span class="badge badge-status-done">6d Streak</span>
+              </div>
+              <div class="week-bars" aria-label="Tasks completed per day from Monday to Sunday">
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 60%;"></div></div>
+                  <span class="week-bar-day">M</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 85%;"></div></div>
+                  <span class="week-bar-day">T</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 50%;"></div></div>
+                  <span class="week-bar-day">W</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 92%;"></div></div>
+                  <span class="week-bar-day">T</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 70%;"></div></div>
+                  <span class="week-bar-day">F</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill week-bar-fill--today" style="height: 78%;"></div></div>
+                  <span class="week-bar-day" style="color: var(--high-ink); font-weight: 700;">S</span>
+                </div>
+                <div class="week-bar-col">
+                  <div class="week-bar-track"><div class="week-bar-fill" style="height: 25%; opacity: 0.45;"></div></div>
+                  <span class="week-bar-day">S</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Quick-Add Bar -->
+        <section class="card quick-add-card" aria-label="Quick add task">
+          <form class="quick-add-form" action="details.html" method="get">
+            <div class="quick-add-title">
+              <label for="quick-title" class="sr-only">Task title</label>
+              <input
+                id="quick-title"
+                name="title"
+                type="text"
+                class="input"
+                placeholder="Quick add: e.g., Finish Calculus III quiz prep or swap Friday shift..."
+                required
+              />
+            </div>
+
+            <div>
+              <label for="quick-horizon" class="sr-only">Horizon</label>
+              <select id="quick-horizon" name="horizon" class="select">
+                <option value="daily" selected>Horizon: Daily</option>
+                <option value="weekly">Horizon: Weekly</option>
+                <option value="monthly">Horizon: Monthly</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="quick-priority" class="sr-only">Priority</label>
+              <select id="quick-priority" name="priority" class="select">
+                <option value="high" selected>Priority: High</option>
+                <option value="medium">Priority: Medium</option>
+                <option value="low">Priority: Low</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="quick-domain" class="sr-only">Category</label>
+              <select id="quick-domain" name="domain" class="select">
+                <option value="academics" selected>Academics</option>
+                <option value="work">Part-Time / Internship</option>
+                <option value="campus">Student Activities</option>
+                <option value="volunteer">Volunteering</option>
+                <option value="errands">Personal Errands</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">+ Quick Add</button>
+          </form>
+        </section>
+
+        <!-- Pure CSS Interactive Controls (Hidden Radio Inputs + Sibling Selectors) -->
+        <input type="radio" name="horizon-view" id="horizon-all" class="sr-only" checked />
+        <input type="radio" name="horizon-view" id="horizon-daily" class="sr-only" />
+        <input type="radio" name="horizon-view" id="horizon-weekly" class="sr-only" />
+        <input type="radio" name="horizon-view" id="horizon-monthly" class="sr-only" />
+
+        <input type="radio" name="priority-filter" id="prio-all" class="sr-only" checked />
+        <input type="radio" name="priority-filter" id="prio-high" class="sr-only" />
+        <input type="radio" name="priority-filter" id="prio-medium" class="sr-only" />
+        <input type="radio" name="priority-filter" id="prio-low" class="sr-only" />
+
+        <div class="workspace-controls" role="region" aria-label="View and priority filters">
+          <div class="control-group">
+            <span class="control-label">Horizon:</span>
+            <label for="horizon-all" class="filter-pill">All Horizons</label>
+            <label for="horizon-daily" class="filter-pill">Daily (Today)</label>
+            <label for="horizon-weekly" class="filter-pill">Weekly</label>
+            <label for="horizon-monthly" class="filter-pill">Monthly</label>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Priority:</span>
+            <label for="prio-all" class="filter-pill">All</label>
+            <label for="prio-high" class="filter-pill">High</label>
+            <label for="prio-medium" class="filter-pill">Medium</label>
+            <label for="prio-low" class="filter-pill">Low</label>
+          </div>
+        </div>
+
+        <!-- Daily / Weekly / Monthly Task Boards -->
+        <section class="boards-grid" aria-label="Task boards by horizon">
+          <!-- DAILY COLUMN -->
+          <div class="board-col" data-horizon="daily">
+            <div class="board-col-header">
+              <h2 class="board-col-title">Daily · Today</h2>
+              <span class="board-count">5 tasks</span>
+            </div>
+
+            <div class="task-stack">
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-104</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-104" class="task-checkbox" />
+                  <label for="task-104" class="task-title-label">
+                    CS 301 Operating Systems — Virtual Memory Lab 4
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Finish clock replacement algorithm, run Valgrind leak check, and export report PDF.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-academics">Academics</span>
+                  <span class="badge badge-status-progress">In Progress</span>
+                </div>
+                <div class="task-progress-row">
+                  <div class="bar-track"><div class="bar-fill" style="width: 50%;"></div></div>
+                  <span class="task-progress-text">2/4</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Today, 11:59 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-105</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-105" class="task-checkbox" />
+                  <label for="task-105" class="task-title-label">
+                    Prep Internship Sprint Demo &amp; Merge Auth PR
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Address mentor's review comments and test mobile viewport before 5 PM standup.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-work">Internship</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-progress-row">
+                  <div class="bar-track"><div class="bar-fill bar-fill--purple" style="width: 33%;"></div></div>
+                  <span class="task-progress-text">1/3</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Today, 5:00 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="medium">
+                <div class="task-card-top">
+                  <span class="badge badge-medium">Medium</span>
+                  <span class="task-id">#WL-106</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-106" class="task-checkbox" />
+                  <label for="task-106" class="task-title-label">
+                    Campus Coffee Bar Shift (4:00 PM – 8:00 PM)
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Bring clean apron and confirm next week's Thursday swap with Maya.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-work">Part-Time Job</span>
+                  <span class="badge badge-status-todo">Scheduled</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Today, 4:00 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="medium">
+                <div class="task-card-top">
+                  <span class="badge badge-medium">Medium</span>
+                  <span class="task-id">#WL-107</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-107" class="task-checkbox" checked />
+                  <label for="task-107" class="task-title-label">
+                    Submit Robotics Club Workshop Room Request
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Reserve Engineering Hall 204 and projector kit for Tuesday's soldering session.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-campus">Activities</span>
+                  <span class="badge badge-status-done">Done</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Completed 10:15 AM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="low">
+                <div class="task-card-top">
+                  <span class="badge badge-low">Low</span>
+                  <span class="task-id">#WL-108</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-108" class="task-checkbox" />
+                  <label for="task-108" class="task-title-label">
+                    Pick up chemistry lab goggles &amp; weekly groceries
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Stop by campus bookstore and grab meal-prep staples on the walk back.
+                </p>
+                <div class="task-meta">
+                  <span class="tag">Errands</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Tonight</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- WEEKLY COLUMN -->
+          <div class="board-col" data-horizon="weekly">
+            <div class="board-col-header">
+              <h2 class="board-col-title">Weekly · This Week</h2>
+              <span class="board-count">5 tasks</span>
+            </div>
+
+            <div class="task-stack">
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-112</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-112" class="task-checkbox" />
+                  <label for="task-112" class="task-title-label">
+                    Linear Algebra Problem Set 8 &amp; Eigenvalues Proof
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Complete questions 1–6 and attend Wednesday TA office hours for problem 7.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-academics">Academics</span>
+                  <span class="badge badge-status-progress">In Progress</span>
+                </div>
+                <div class="task-progress-row">
+                  <div class="bar-track"><div class="bar-fill" style="width: 66%;"></div></div>
+                  <span class="task-progress-text">4/6</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Thu, 6:00 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-113</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-113" class="task-checkbox" />
+                  <label for="task-113" class="task-title-label">
+                    Review Database Schema &amp; Seed Data PR
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Verify primary keys, foreign keys, and user-task seed rows with squad teammates.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-academics">Capstone</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Fri, 2:00 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="medium">
+                <div class="task-card-top">
+                  <span class="badge badge-medium">Medium</span>
+                  <span class="task-id">#WL-114</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-114" class="task-checkbox" />
+                  <label for="task-114" class="task-title-label">
+                    Community Food Bank Saturday Volunteer Shift
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Coordinate carpool from North Dorms and log 3 service hours on campus portal.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-volunteer">Volunteering</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Sat, 9:00 AM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="medium">
+                <div class="task-card-top">
+                  <span class="badge badge-medium">Medium</span>
+                  <span class="task-id">#WL-115</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-115" class="task-checkbox" />
+                  <label for="task-115" class="task-title-label">
+                    Update Timesheet &amp; Weekly Internship Log
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Log 14 hours worked across sprint tickets and submit before Friday payroll cutoff.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-work">Internship</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Fri, 4:00 PM</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="low">
+                <div class="task-card-top">
+                  <span class="badge badge-low">Low</span>
+                  <span class="task-id">#WL-116</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-116" class="task-checkbox" />
+                  <label for="task-116" class="task-title-label">
+                    Draft Student Club Spring Semester Budget
+                  </label>
+                </div>
+                <p class="task-desc">
+                  List parts and pizza estimates for next term's hackathon kickoff.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-campus">Activities</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Sun</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- MONTHLY COLUMN -->
+          <div class="board-col" data-horizon="monthly">
+            <div class="board-col-header">
+              <h2 class="board-col-title">Monthly · Milestones</h2>
+              <span class="board-count">5 tasks</span>
+            </div>
+
+            <div class="task-stack">
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-201</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-201" class="task-checkbox" />
+                  <label for="task-201" class="task-title-label">
+                    Capstone Team Final Demo &amp; Architecture Report
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Finalize UI polish, SQL schema docs, and 8-minute live demo walkthrough.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-academics">Academics</span>
+                  <span class="badge badge-status-progress">In Progress</span>
+                </div>
+                <div class="task-progress-row">
+                  <div class="bar-track"><div class="bar-fill" style="width: 40%;"></div></div>
+                  <span class="task-progress-text">2/5</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Dec 22</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="high">
+                <div class="task-card-top">
+                  <span class="badge badge-high">High</span>
+                  <span class="task-id">#WL-202</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-202" class="task-checkbox" />
+                  <label for="task-202" class="task-title-label">
+                    Finals Study Plan: Algorithms &amp; Systems Exams
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Schedule 4 past-paper practice blocks and review lecture summary sheets.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-academics">Academics</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Dec 27</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="medium">
+                <div class="task-card-top">
+                  <span class="badge badge-medium">Medium</span>
+                  <span class="task-id">#WL-203</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-203" class="task-checkbox" />
+                  <label for="task-203" class="task-title-label">
+                    Submit 8 Summer Software Internship Applications
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Update resume with Worklift capstone metrics and request 1 faculty reference.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-work">Career / Internship</span>
+                  <span class="badge badge-status-progress">In Progress</span>
+                </div>
+                <div class="task-progress-row">
+                  <div class="bar-track"><div class="bar-fill bar-fill--purple" style="width: 62%;"></div></div>
+                  <span class="task-progress-text">5/8</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Dec 31</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="low">
+                <div class="task-card-top">
+                  <span class="badge badge-low">Low</span>
+                  <span class="task-id">#WL-204</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-204" class="task-checkbox" />
+                  <label for="task-204" class="task-title-label">
+                    Confirm Spring Campus Volunteer Fair Booth
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Send flyer copy to Student Affairs and confirm two volunteer sign-up leads.
+                </p>
+                <div class="task-meta">
+                  <span class="tag tag-volunteer">Volunteering</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Jan 5</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+
+              <article class="task-card" data-priority="low">
+                <div class="task-card-top">
+                  <span class="badge badge-low">Low</span>
+                  <span class="task-id">#WL-205</span>
+                </div>
+                <div class="task-check-row">
+                  <input type="checkbox" id="task-205" class="task-checkbox" />
+                  <label for="task-205" class="task-title-label">
+                    Renew Student Transit Pass &amp; Health Waiver
+                  </label>
+                </div>
+                <p class="task-desc">
+                  Upload winter enrollment PDF and renew discounted semester commuter pass.
+                </p>
+                <div class="task-meta">
+                  <span class="tag">Errands</span>
+                  <span class="badge badge-status-todo">To Do</span>
+                </div>
+                <div class="task-card-footer">
+                  <span>Due Jan 8</span>
+                  <a href="details.html" class="task-inspect-link">Inspect / Edit &rarr;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Worklift</strong> · Daily, Weekly &amp; Monthly Horizon Workspace
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Landing Overview</a>
+          <a href="dashboard.html">Workspace Dashboard</a>
+          <a href="details.html">Create / Inspect Task</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
