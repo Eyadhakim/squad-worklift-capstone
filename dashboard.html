@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workspace — Worklift</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Worklift</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Overview</a>
+          <a href="dashboard.html" class="nav-link active" aria-current="page">Workspace</a>
+          <a href="details.html" class="nav-link">New Task</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="details.html" class="btn btn-secondary btn-sm">Detailed Form</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-main">
+      <div class="container">
+        <!-- Workspace Header & Live Stats Counter -->
+        <div class="workspace-top">
+          <div>
+            <h1 class="workspace-title">Your Workspace</h1>
+            <p class="workspace-sub">
+              Create, filter, and track tasks across your academic and off-campus schedule.
+            </p>
+          </div>
+          <div class="header-actions">
+            <div id="stats-counter" class="stats-pill" aria-live="polite">
+              Total: 0 | Completed: 0 | Pending: 0
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Create Form (Wired to js/app.js) -->
+        <section class="card quick-add-card" aria-label="Create task">
+          <form id="resource-form" class="quick-add-form quick-add-form--resource">
+            <div class="quick-add-title">
+              <label for="resource-name" class="sr-only">Task or resource name</label>
+              <input
+                id="resource-name"
+                name="name"
+                type="text"
+                class="input"
+                minlength="3"
+                maxlength="64"
+                placeholder="Task name (3–64 chars, e.g., OS Lab 4 or Barista Shift)..."
+                required
+              />
+            </div>
+
+            <div>
+              <label for="resource-type" class="sr-only">Type</label>
+              <select id="resource-type" name="type" class="select">
+                <option value="standard" selected>Standard (Daily)</option>
+                <option value="premium">Premium (Weekly)</option>
+                <option value="enterprise">Enterprise (Monthly)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="resource-tags" class="sr-only">Tags</label>
+              <input
+                id="resource-tags"
+                name="tags"
+                type="text"
+                class="input"
+                placeholder="Tags (comma-separated: academics, lab)"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary">+ Add Task</button>
+          </form>
+        </section>
+
+        <!-- Search & Filter Toolbar (Wired to js/app.js) -->
+        <section class="workspace-toolbar" aria-label="Search and filter tasks">
+          <div class="toolbar-field">
+            <label for="search-input" class="sr-only">Search tasks by name or tag</label>
+            <input
+              id="search-input"
+              type="search"
+              class="input"
+              placeholder="Search by task name or #tag..."
+            />
+          </div>
+
+          <div class="toolbar-field">
+            <label for="type-filter" class="sr-only">Filter by type</label>
+            <select id="type-filter" class="select">
+              <option value="all" selected>All Types</option>
+              <option value="standard">Standard (Daily)</option>
+              <option value="premium">Premium (Weekly)</option>
+              <option value="enterprise">Enterprise (Monthly)</option>
+            </select>
+          </div>
+
+          <div class="toolbar-field">
+            <label for="status-filter" class="sr-only">Filter by status</label>
+            <select id="status-filter" class="select">
+              <option value="all" selected>All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Dynamic Status States (Loading / Error / Empty) -->
+        <div id="status-container" aria-live="polite"></div>
+
+        <!-- Dynamic Task Cards Grid -->
+        <section id="results-grid" class="results-grid" aria-label="Tasks list"></section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Worklift</strong> · Lightweight Task Workspace</div>
+        <div class="footer-links">
+          <a href="index.html">Overview</a>
+          <a href="dashboard.html">Workspace</a>
+          <a href="details.html">Create Task</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

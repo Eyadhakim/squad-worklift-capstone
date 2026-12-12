@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worklift — Fast Horizon Task Manager for Students</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Worklift</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#why-worklift" class="nav-link">Why Worklift</a>
+          <a href="#workflow" class="nav-link">Workflow</a>
+          <a href="#analytics-preview" class="nav-link">Analytics</a>
+          <a href="dashboard.html" class="nav-link">Workspace</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="details.html" class="btn btn-secondary btn-sm">+ New Task</a>
+          <a href="dashboard.html" class="btn btn-primary btn-sm">Open Workspace</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <span class="hero-pill-dot" aria-hidden="true"></span>
+              <span>Built for students balancing classes, work &amp; campus life</span>
+            </div>
+
+            <h1 class="hero-title">
+              Focus on what matters <span>right now</span> — with zero bloat.
+            </h1>
+
+            <p class="hero-lead">
+              Between lectures, part-time shifts, internships, clubs, volunteering, and errands,
+              heavy tools like Notion slow you down. Worklift gives you a fast, clutter-free
+              workspace organized into <strong>Daily</strong>, <strong>Weekly</strong>, and
+              <strong>Monthly</strong> horizons.
+            </p>
+
+            <div class="hero-cta">
+              <a href="dashboard.html" class="btn btn-primary btn-lg">Open Workspace</a>
+              <a href="details.html" class="btn btn-secondary btn-lg">Create Your First Task</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Core benefits">
+              <div>
+                <div class="hero-metric-value">0 Setup</div>
+                <div class="hero-metric-label">Start adding tasks immediately</div>
+              </div>
+              <div>
+                <div class="hero-metric-value">3 Horizons</div>
+                <div class="hero-metric-label">Daily, Weekly &amp; Monthly</div>
+              </div>
+              <div>
+                <div class="hero-metric-value">Clear Rank</div>
+                <div class="hero-metric-label">High / Medium / Low badges</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Preview Card -->
+          <aside class="card hero-preview" aria-label="Worklift Horizon Structure Preview">
+            <div class="preview-header">
+              <div>
+                <div class="preview-title">Clean 3-Horizon Structure</div>
+                <div class="field-hint">Your tasks stay sorted where they belong</div>
+              </div>
+              <span class="badge badge-status-progress">Ready</span>
+            </div>
+
+            <div class="preview-list">
+              <div class="preview-item">
+                <div>
+                  <div class="preview-item-title">Daily · Execute Now</div>
+                  <div class="preview-item-meta">
+                    <span>Only today's deadlines, shifts, and urgent tasks</span>
+                  </div>
+                </div>
+                <span class="badge badge-high">High</span>
+              </div>
+
+              <div class="preview-item">
+                <div>
+                  <div class="preview-item-title">Weekly · Plan &amp; Pace</div>
+                  <div class="preview-item-meta">
+                    <span>Labs, problem sets, club prep &amp; volunteering</span>
+                  </div>
+                </div>
+                <span class="badge badge-medium">Medium</span>
+              </div>
+
+              <div class="preview-item">
+                <div>
+                  <div class="preview-item-title">Monthly · Milestones</div>
+                  <div class="preview-item-meta">
+                    <span>Exams, capstones, internships &amp; renewals</span>
+                  </div>
+                </div>
+                <span class="badge badge-low">Low</span>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <span>Empty by default — you add only what matters.</span>
+              <a href="dashboard.html" class="task-inspect-link">Go to Workspace &rarr;</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Lightweight Speed vs Heavy Tools -->
+      <section id="why-worklift" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Speed vs. Bloat</div>
+            <h2 class="section-title">Built for quick daily execution, not database setup.</h2>
+            <p class="section-subtitle">
+              Skip template tinkering and heavy page loads. Open Worklift, add your tasks,
+              and see what needs attention right now.
+            </p>
+          </div>
+
+          <div class="comparison-grid">
+            <article class="card compare-card compare-card--highlight">
+              <div class="compare-header">
+                <h3 style="margin: 0; font-size: 1.12rem;">Worklift</h3>
+                <span class="badge badge-status-done">Lightweight</span>
+              </div>
+              <ul class="compare-list">
+                <li>
+                  <span class="compare-icon compare-icon--good" aria-hidden="true">&#10003;</span>
+                  <span><strong>Instant startup:</strong> Opens directly to your workspace with zero lag.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--good" aria-hidden="true">&#10003;</span>
+                  <span><strong>Fixed 3-horizon layout:</strong> Daily, Weekly, and Monthly views work out of the box.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--good" aria-hidden="true">&#10003;</span>
+                  <span><strong>Clear priority ranking:</strong> High, Medium, and Low badges highlight urgent tasks first.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--good" aria-hidden="true">&#10003;</span>
+                  <span><strong>Minimal clutter:</strong> You start with a clean slate and add only your real commitments.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card compare-card">
+              <div class="compare-header">
+                <h3 style="margin: 0; font-size: 1.12rem;">Heavy All-in-One Tools (e.g., Notion)</h3>
+                <span class="badge badge-high">Bloated</span>
+              </div>
+              <ul class="compare-list">
+                <li>
+                  <span class="compare-icon compare-icon--bad" aria-hidden="true">&times;</span>
+                  <span><strong>Slow load times:</strong> Heavy bundles delay quick check-ins between classes.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--bad" aria-hidden="true">&times;</span>
+                  <span><strong>Setup overhead:</strong> Nested databases and properties take hours to configure.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--bad" aria-hidden="true">&times;</span>
+                  <span><strong>Context switching:</strong> Academic and off-campus tasks get buried across pages.</span>
+                </li>
+                <li>
+                  <span class="compare-icon compare-icon--bad" aria-hidden="true">&times;</span>
+                  <span><strong>Unclear focus:</strong> Hard to tell whether time is going to urgent work.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily / Weekly / Monthly Workflow Overview -->
+      <section id="workflow" class="section" style="background: var(--bg-surface); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">3-Horizon Workflow</div>
+            <h2 class="section-title">One simple system from today's tasks to semester goals.</h2>
+            <p class="section-subtitle">
+              Place each task in the right time horizon so your daily list stays short and actionable.
+            </p>
+          </div>
+
+          <div class="horizons-grid">
+            <article class="card horizon-card">
+              <div class="horizon-kicker">
+                <span>01 · Daily</span>
+                <span class="badge badge-high">Today</span>
+              </div>
+              <h3 style="margin: 0;">Execute Now</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                Keep only today's due assignments, shifts, and urgent errands in front of you.
+              </p>
+            </article>
+
+            <article class="card horizon-card">
+              <div class="horizon-kicker">
+                <span>02 · Weekly</span>
+                <span class="badge badge-medium">This Week</span>
+              </div>
+              <h3 style="margin: 0;">Plan &amp; Pace</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                Balance upcoming coursework, internship deliverables, club tasks, and volunteering.
+              </p>
+            </article>
+
+            <article class="card horizon-card">
+              <div class="horizon-kicker">
+                <span>03 · Monthly</span>
+                <span class="badge badge-low">Milestone</span>
+              </div>
+              <h3 style="margin: 0;">Track Big Deadlines</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                Keep exams, capstone demos, and applications visible without crowding your day.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Preview -->
+      <section id="analytics-preview" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Analytics Preview</div>
+            <h2 class="section-title">Clear visibility into where your effort goes.</h2>
+            <p class="section-subtitle">
+              As you add and complete tasks, Worklift tracks your priority mix and balance across
+              academics, work, clubs, volunteering, and personal errands.
+            </p>
+          </div>
+
+          <div class="analytics-preview-grid">
+            <article class="card analytics-panel">
+              <div class="analytics-panel-head">
+                <div>
+                  <h3 class="analytics-panel-title">Priority Effort Mix</h3>
+                  <p class="analytics-panel-sub">Sample breakdown once tasks are active</p>
+                </div>
+                <span class="badge badge-status-done">Preview</span>
+              </div>
+
+              <div class="donut-wrap">
+                <div class="donut-chart" role="img" aria-label="Sample chart showing High, Medium, and Low priority shares">
+                  <div class="donut-center">
+                    <strong>76%</strong>
+                    <span>High + Med</span>
+                  </div>
+                </div>
+
+                <ul class="legend-list">
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--high-dot);"></span>
+                      High Priority
+                    </span>
+                    <strong class="mono">42%</strong>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--med-dot);"></span>
+                      Medium Priority
+                    </span>
+                    <strong class="mono">34%</strong>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-label">
+                      <span class="legend-swatch" style="background: var(--low-dot);"></span>
+                      Low Priority
+                    </span>
+                    <strong class="mono">24%</strong>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card analytics-panel">
+              <div class="analytics-panel-head">
+                <div>
+                  <h3 class="analytics-panel-title">Responsibility Balance</h3>
+                  <p class="analytics-panel-sub">Track time across campus and off-campus life</p>
+                </div>
+                <span class="badge badge-status-progress">Preview</span>
+              </div>
+
+              <div class="bar-list">
+                <div>
+                  <div class="bar-row-head">
+                    <span>Academics</span>
+                    <span class="mono">52%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 52%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-row-head">
+                    <span>Part-Time Job &amp; Internship</span>
+                    <span class="mono">26%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--purple" style="width: 26%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-row-head">
+                    <span>Clubs, Volunteering &amp; Errands</span>
+                    <span class="mono">22%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill--med" style="width: 22%;"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="section-tight">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2 style="margin-bottom: 8px; font-size: 1.5rem;">Start with a clean slate.</h2>
+              <p>
+                Open your workspace and add the tasks you actually need to finish today, this week, or this month.
+              </p>
+            </div>
+            <div class="hero-cta" style="margin-bottom: 0;">
+              <a href="dashboard.html" class="btn btn-primary btn-lg">Open Workspace</a>
+              <a href="details.html" class="btn btn-secondary btn-lg">Create a Task</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Worklift</strong> · Lightweight Horizon Task Manager</div>
+        <div class="footer-links">
+          <a href="index.html">Overview</a>
+          <a href="dashboard.html">Workspace</a>
+          <a href="details.html">Create Task</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

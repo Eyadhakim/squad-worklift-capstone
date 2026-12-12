@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Details — Worklift</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Worklift</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Overview</a>
+          <a href="dashboard.html" class="nav-link">Workspace</a>
+          <a href="details.html" class="nav-link active" aria-current="page">New Task</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Workspace</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="details-main">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="dashboard.html">Workspace</a>
+          <span aria-hidden="true">/</span>
+          <span>Create or Inspect Task</span>
+        </nav>
+
+        <div class="details-layout">
+          <!-- Left Main Column: Form Wired to js/app.js -->
+          <section class="card details-card" aria-labelledby="task-form-heading">
+            <div class="details-header">
+              <div>
+                <div class="eyebrow" style="margin-bottom: 4px;">Task Form</div>
+                <h1 id="task-form-heading" class="details-title">Create Task</h1>
+                <p class="field-hint" style="margin: 0;">
+                  Submit directly to the Worklift API via <code>js/app.js</code>.
+                </p>
+              </div>
+              <div id="stats-counter" class="stats-pill" aria-live="polite">
+                Total: 0 | Completed: 0 | Pending: 0
+              </div>
+            </div>
+
+            <form id="resource-form">
+              <div class="form-grid">
+                <!-- Name (resource-name) -->
+                <div class="form-field form-field--full">
+                  <label for="resource-name" class="field-label">Task Name</label>
+                  <input
+                    id="resource-name"
+                    name="name"
+                    type="text"
+                    class="input"
+                    minlength="3"
+                    maxlength="64"
+                    placeholder="e.g., CS 301 Lab 4, Part-Time Shift, Club Budget (3–64 chars)"
+                    required
+                  />
+                </div>
+
+                <!-- Type / Horizon Tier (resource-type) -->
+                <div class="form-field">
+                  <label for="resource-type" class="field-label">Horizon / Tier Type</label>
+                  <select id="resource-type" name="type" class="select">
+                    <option value="standard" selected>Standard — Daily Execution</option>
+                    <option value="premium">Premium — Weekly Core</option>
+                    <option value="enterprise">Enterprise — Monthly Milestone</option>
+                  </select>
+                </div>
+
+                <!-- Tags (resource-tags) -->
+                <div class="form-field">
+                  <label for="resource-tags" class="field-label">Tags</label>
+                  <input
+                    id="resource-tags"
+                    name="tags"
+                    type="text"
+                    class="input"
+                    placeholder="Comma-separated: academics, lab, shift"
+                  />
+                </div>
+
+                <!-- Optional Due Date & Time -->
+                <div class="form-field">
+                  <label for="task-due-date" class="field-label">Due Date (Optional)</label>
+                  <input id="task-due-date" name="due_date" type="date" class="input" />
+                </div>
+
+                <div class="form-field">
+                  <label for="task-due-time" class="field-label">Due Time &amp; Estimate</label>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <input id="task-due-time" name="due_time" type="time" class="input" />
+                    <input
+                      id="task-effort"
+                      name="effort"
+                      type="text"
+                      class="input"
+                      aria-label="Estimated effort"
+                      placeholder="e.g., 45 min"
+                    />
+                  </div>
+                </div>
+
+                <!-- Optional Subtasks -->
+                <div class="form-field form-field--full">
+                  <span class="field-label">Subtasks (Optional)</span>
+                  <div class="subtasks-box">
+                    <div class="subtask-input-row">
+                      <input type="checkbox" id="sub-check-1" class="task-checkbox" aria-label="Mark step 1 complete" />
+                      <input
+                        type="text"
+                        name="subtask_1"
+                        class="subtask-text-input"
+                        placeholder="Step 1 — e.g., Review lecture notes or starter code"
+                      />
+                    </div>
+                    <div class="subtask-input-row">
+                      <input type="checkbox" id="sub-check-2" class="task-checkbox" aria-label="Mark step 2 complete" />
+                      <input
+                        type="text"
+                        name="subtask_2"
+                        class="subtask-text-input"
+                        placeholder="Step 2 — e.g., Complete first draft or problem set"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-field form-field--full">
+                  <label for="task-notes" class="field-label">Notes (Optional)</label>
+                  <textarea
+                    id="task-notes"
+                    name="description"
+                    rows="3"
+                    class="textarea"
+                    placeholder="Add links, room numbers, shift details, or submission reminders..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="form-actions">
+                <div class="form-actions-group">
+                  <button type="submit" class="btn btn-primary">Save Task</button>
+                  <button type="reset" class="btn btn-ghost">Reset</button>
+                </div>
+                <a href="dashboard.html" class="btn btn-secondary">Back to Workspace</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Sidebar: Live API Status & Submitted Tasks -->
+          <aside class="sidebar-stack" aria-label="Submitted tasks and status">
+            <section class="card side-card">
+              <div class="side-card-title">
+                <span>Live Tasks &amp; Status</span>
+                <a href="dashboard.html" class="task-inspect-link" style="font-size: 0.8rem;">Open Board</a>
+              </div>
+
+              <div id="status-container" aria-live="polite"></div>
+              <div id="results-grid" class="results-grid results-grid--compact"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Worklift</strong> · Task Details &amp; Form</div>
+        <div class="footer-links">
+          <a href="index.html">Overview</a>
+          <a href="dashboard.html">Workspace</a>
+          <a href="details.html">Create Task</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
