@@ -1419,6 +1419,124 @@ ol {
   background: #fee2e2;
 }
 
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 184px;
+  padding: 18px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, #e8edf4 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: worklift-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line--short {
+  width: 30%;
+}
+
+.skeleton-line--title {
+  width: 72%;
+  height: 18px;
+}
+
+.skeleton-line--meta {
+  width: 48%;
+}
+
+.skeleton-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.skeleton-actions .skeleton-line {
+  width: 112px;
+  height: 32px;
+}
+
+.skeleton-actions .skeleton-line--button {
+  width: 72px;
+}
+
+@keyframes worklift-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.toast-container {
+  position: fixed;
+  top: 76px;
+  right: 24px;
+  z-index: 60;
+  display: flex;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.error-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--high-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--high-ink);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+  animation: worklift-toast-in 0.18s ease-out;
+}
+
+.error-toast p {
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.toast-dismiss {
+  flex: 0 0 auto;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes worklift-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
+  }
+
+  .error-toast {
+    animation: none;
+  }
+}
+
 /* Cards rendered by js/app.js */
 .task-card.completed {
   background: var(--bg-hover);
